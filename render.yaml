@@ -1,19 +1,15 @@
-services:
-  - type: web
-    name: voxly-ai
-    env: static
+# Render configuration for Vite static site
+staticSites:
+  - name: voxly-ai
     buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
+    publishPath: ./dist
+    # Root directory is the repository root (not "src")
+    rootDir: .
     envVars:
       - key: NODE_VERSION
         value: 18.x
-    # Root directory is the repository root, not "src"
-    rootDir: .
-
-# Alternative: If using Render's Static Site service, use this instead:
-# staticSites:
-#   - name: voxly-ai
-#     buildCommand: npm install && npm run build
-#     publishPath: ./dist
-#     rootDir: .
+      - key: VITE_VAPI_API_KEY
+        sync: false  # Set this in Render dashboard
+      - key: VITE_VAPI_ASSISTANT_ID
+        sync: false  # Set this in Render dashboard
 
