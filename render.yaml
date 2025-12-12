@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: voxly-ai
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 18.x
+    # Root directory is the repository root, not "src"
+    rootDir: .
+
+# Alternative: If using Render's Static Site service, use this instead:
+# staticSites:
+#   - name: voxly-ai
+#     buildCommand: npm install && npm run build
+#     publishPath: ./dist
+#     rootDir: .
+
