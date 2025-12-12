@@ -1,0 +1,7 @@
+{
+  "name": "Voxly.ai",
+  "description": "Next-gen AI voice agents for real estate professionals. Automate qualification, scheduling, and support.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
